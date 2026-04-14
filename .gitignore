@@ -1,0 +1,16 @@
+﻿node_modules/
+.env
+*.log
+.DS_Store
+build/
+dist/
+*.iml
+.idea/
+*.class
+venv/
+__pycache__/
+*.pyc
+.vscode/
+*.apk
+*.aab
+.spotless

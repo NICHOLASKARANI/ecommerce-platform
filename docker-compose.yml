@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ecommerce
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secure_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  node-api:
+    image: node:18
+    working_dir: /app
+    volumes:
+      - ./backend/node-api:/app
+    ports:
+      - "3000:3000"
+    command: npm run dev
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgresql://admin:secure_password@postgres:5432/ecommerce
+      REDIS_URL: redis://redis:6379
+
+volumes:
+  postgres_data:

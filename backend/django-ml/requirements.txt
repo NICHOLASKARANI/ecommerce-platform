@@ -1,0 +1,9 @@
+Django==4.2.1
+djangorestframework==3.14.0
+django-cors-headers==3.14.0
+psycopg2-binary==2.9.6
+redis==4.5.4
+numpy==1.24.3
+pandas==2.0.1
+scikit-learn==1.2.2
+tensorflow==2.13.0
